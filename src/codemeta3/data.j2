@@ -1,0 +1,118 @@
+{%- import "src/mapping/prepare-data.j2" as json with context -%}
+{%- import "src/mapping/object.j2" as obj with context -%}
+{%- set dc = ctx|to_context_obj -%}
+{%- set data = obj.result -%}
+
+{%- set metadata = {
+  "@context": "https://w3id.org/codemeta/3.0",
+  "type": "SoftwareSourceCode",
+} -%}
+
+{%- if data.smp.general.name -%}
+  {%- do metadata.update({ "name": data.smp.general.name }) -%}
+{%- endif -%}
+{%- if data.smp.general.description -%}
+  {%- do metadata.update({ "description": data.smp.general.description }) -%}
+{%- endif -%}
+{%- if data.smp.general.homepage -%}
+  {%- do metadata.update({ "relatedLink": data.smp.general.homepage }) -%}
+{%- endif -%}
+{%- if data.smp.general.keywords -%}
+  {%- do metadata.update({ "keywords": data.smp.general.keywords }) -%}
+{%- endif -%}
+{%- if data.smp.general.categories -%}
+  {%- set categories = [] -%}
+  {%- for cat in data.smp.general.categories -%}
+    {%- if cat.url %}
+      {%- do categories.append(cat.url) -%}
+    {%- else -%}
+      {%- do categories.append(cat.name) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- do metadata.update({ "applicationCategory": categories }) -%}
+{%- endif -%}
+
+{% if data.smp.collaboration.licenses %}
+  {%- set licenses = [] -%}
+  {%- for license in data.smp.collaboration.licenses -%}
+    {%- if license.url %}
+      {%- do licenses.append(license.url.split(".html")[0]) -%}
+    {%- else -%}
+      {%- do licenses.append(license.name) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- do metadata.update({ "license": licenses }) -%}
+{% endif %}
+
+{% if data.smp.collaboration.contributors %}
+  {%- set contributors = [] -%}
+  {%- for contributor in data.smp.collaboration.contributors -%}
+    {%- set c = {} -%}
+    {%- if contributor.name -%}
+      {%- do c.update({ "name": contributor.name }) -%}
+    {%- endif -%}
+    {%- if contributor.type == "person" -%}
+      {%- if contributor.email -%}
+        {%- do c.update({ "email": contributor.email }) -%}
+      {%- endif -%}
+      {%- if contributor.orcid -%}
+        {%- do c.update({ "id": "https://orcid.org/" ~ contributor.orcid }) -%}
+      {%- endif -%}
+      {% if contributor.affiliations|length > 0 %}
+        {%- do c.update({ "affiliation": [] }) -%}
+        {%- for affiliation in contributor.affiliations -%}
+          {%- if affiliation.url -%}
+            {%- do c.affiliation.append(affiliation.url) -%}
+          {%- else -%}
+            {%- do c.affiliation.append(affiliation.name) -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- elif contributor.type == "organization" -%}
+        {%- if contributor.website -%}
+            {%- do c.update({ "relatedLink": contributor.website }) -%}
+        {%- endif %}
+        {%- if contributor.identifier and contributor.identifier.url -%}
+          {%- do c.update({ "id": contributor.identifier.url }) -%}
+        {%- endif -%}
+    {% endif %}
+    {%- if contributor.roles|length > 0 -%}
+      {%- do c.update({ "roleName": contributor.roles }) -%}
+    {%- endif -%}
+    {%- do contributors.append(c) -%}
+  {%- endfor -%}
+  {%- do metadata.update({ "contributor": contributors }) -%}
+{% endif %}
+
+{%- if data.smp.implementation.programmingLanguages -%}
+  {%- set languages = [] -%}
+  {%- for language in data.smp.implementation.programmingLanguages -%}
+    {%- if language.url -%}
+      {%- do languages.append(language.url) -%}
+    {%- else -%}
+      {%- do languages.append(language.name) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- do metadata.update({ "programmingLanguage": languages }) -%}
+{%- endif -%}
+
+{%- if data.smp.deploymentDelivery.minRequirements.uses == True -%}
+  {%- if data.smp.deploymentDelivery.minRequirements.cpu -%}
+    {%- do metadata.update({ "processorRequirements": data.smp.deploymentDelivery.minRequirements.cpu }) -%}
+  {%- endif -%}
+  {%- if data.smp.deploymentDelivery.minRequirements.memory -%}
+    {%- do metadata.update({ "memoryRequirements": data.smp.deploymentDelivery.minRequirements.memory }) -%}
+  {%- endif -%}
+  {%- if data.smp.deploymentDelivery.minRequirements.storage -%}
+    {%- do metadata.update({ "storageRequirements": data.smp.deploymentDelivery.minRequirements.storage }) -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if data.smp.deploymentDelivery.platforms and data.smp.deploymentDelivery.platforms|length > 0 -%}
+  {%- set platforms = [] -%}
+  {%- for platform in data.smp.deploymentDelivery.platforms -%}
+    {%- do platforms.append(platform.name) -%}
+  {%- endfor -%}
+  {%- do metadata.update({ "runtimePlatform": platforms }) -%}
+{%- endif -%}
+

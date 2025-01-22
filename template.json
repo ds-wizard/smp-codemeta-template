@@ -1,0 +1,89 @@
+{
+    "templateId": "smp-codemeta",
+    "organizationId": "dsw",
+    "version": "1.0.0",
+    "name": "SMP CodeMeta",
+    "description": "CodeMeta file (software metadata) from SMP",
+    "license": "Apache-2.0",
+    "metamodelVersion": 16,
+    "allowedPackages": [
+        {
+            "orgId": "dsw",
+            "kmId": "smp",
+            "minVersion": "1.0.0",
+            "maxVersion": null
+        }
+    ],
+    "formats": [
+        {
+            "uuid": "98dd5e4f-1840-4290-9d5b-79158a32175a",
+            "name": "CodeMeta 2.0 (JSON)",
+            "icon": "fas fa-file-code",
+            "steps": [
+                {
+                    "name": "jinja",
+                    "options": {
+                        "template": "src/codemeta2/index.json.j2",
+                        "content-type": "application/json",
+                        "extension": "json"
+                    }
+                }
+            ]
+        },
+        {
+            "uuid": "0060f53c-e4d4-4ed5-b11b-f9179ed196f0",
+            "name": "CodeMeta 2.0 (Preview)",
+            "icon": "fas fa-file-lines",
+            "steps": [
+                {
+                    "name": "jinja",
+                    "options": {
+                        "template": "src/codemeta2/preview.html.j2",
+                        "content-type": "text/html",
+                        "extension": "html"
+                    }
+                }
+            ]
+        },
+        {
+            "uuid": "fdc7945d-8498-41e2-85cc-983ee79c7489",
+            "name": "CodeMeta 3.0 (JSON)",
+            "icon": "fas fa-file-code",
+            "steps": [
+                {
+                    "name": "jinja",
+                    "options": {
+                        "template": "src/codemeta3/index.json.j2",
+                        "content-type": "application/json",
+                        "extension": "json"
+                    }
+                }
+            ]
+        },
+        {
+            "uuid": "5c59bb9e-c806-444a-ac1c-f881999d24ff",
+            "name": "CodeMeta 3.0 (Preview)",
+            "icon": "fas fa-file-lines",
+            "steps": [
+                {
+                    "name": "jinja",
+                    "options": {
+                        "template": "src/codemeta3/preview.html.j2",
+                        "content-type": "text/html",
+                        "extension": "html"
+                    }
+                }
+            ]
+        }
+    ],
+    "_tdk": {
+        "version": "4.14.0",
+        "readmeFile": "README.md",
+        "files": [
+            "src/**/*.j2",
+            "src/style.css",
+            "src/word/reference.docx",
+            "LICENSE"
+        ]
+    }
+}

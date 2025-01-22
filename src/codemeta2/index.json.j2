@@ -1,0 +1,3 @@
+{%- import "src/codemeta2/data.j2" as codemeta with context -%}
+
+{{ codemeta.metadata|tojson(indent=2) }}

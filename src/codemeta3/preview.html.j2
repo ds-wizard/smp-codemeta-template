@@ -1,0 +1,10 @@
+{%- extends "src/preview.html.j2" -%}
+{%- import "src/codemeta3/data.j2" as codemeta with context -%}
+
+{% block title %}CodeMeta 3.0 Preview{% endblock %}
+
+{% block heading %}CodeMeta 3.0 Preview{% endblock %}
+
+{% block script %}
+const data = {{ codemeta.metadata|tojson }};
+{% endblock %}
