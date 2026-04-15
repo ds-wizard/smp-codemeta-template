@@ -4,27 +4,30 @@
     <meta charset="utf-8">
     <title>{% block title %}JSON Preview{% endblock %}</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link href="https://rawgit.com/summerstyle/jsonTreeViewer/master/libs/jsonTree/jsonTree.css" rel="stylesheet" />
-    <script src="https://rawgit.com/summerstyle/jsonTreeViewer/master/libs/jsonTree/jsonTree.js"></script>
-  
-    <style>
-      body {margin:1em;}
-      #wrapper li {list-style:none;}
-    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/williamtroup/JsonTree.js@4.7.1/dist/jsontree.js.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/gh/williamtroup/JsonTree.js@4.7.1/dist/jsontree.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
     <script>
       {%- block script %}
         const data = {};
       {%- endblock %}
     </script>
+ 
+<script>
+const obj = data;
+
+function bindingOptions() {
+
+    return {
+      data: obj,
+      openInFullScreenMode: true,
+    }
+}
+</script>
+
   </head>
+
   <body>
-    <h1>{% block heading %}JSON Preview{% endblock %}</h1>
-    <hr>
-    <div id="wrapper"></div>
+    <div id="tree-1"  data-jsontree-js="bindingOptions"></div>
   </body>
-  <script>
-    const wrapper = document.getElementById("wrapper");
-    const tree = jsonTree.create(data, wrapper);
-  </script>
 </html>

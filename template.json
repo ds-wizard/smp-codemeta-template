@@ -1,16 +1,16 @@
 {
     "templateId": "smp-codemeta",
     "organizationId": "dsw",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "name": "SMP CodeMeta",
     "description": "CodeMeta file (software metadata) from SMP",
     "license": "Apache-2.0",
-    "metamodelVersion": 16,
+    "metamodelVersion": "18.0",
     "allowedPackages": [
         {
             "orgId": "dsw",
             "kmId": "smp",
-            "minVersion": "1.0.0",
+            "minVersion": "1.2.4",
             "maxVersion": null
         }
     ],
@@ -77,13 +77,13 @@
         }
     ],
     "_tdk": {
-        "version": "4.14.0",
+        "version": "4.29.0",
         "readmeFile": "README.md",
         "files": [
             "src/**/*.j2",
             "src/style.css",
             "src/word/reference.docx",
-            "LICENSE"
+            "./LICENSE"
         ]
     }
 }

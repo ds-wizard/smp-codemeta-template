@@ -9,6 +9,11 @@ This templates allows to generate a [CodeMeta](https://codemeta.github.io/) file
 
 ## Changelog
 
+### 1.1.0
+
+- Updated to document template metamodel 18.0 (v4.29.0)
+- Updated to KM version 1.2.4
+
 ### 1.0.0
 
 - Initial version of SMP CodeMeta template created as part of *Milestone 3.2* of [ELIXIR-STEERS project](https://elixir-europe.org/about-us/how-funded/eu-projects/steers)
